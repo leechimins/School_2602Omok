@@ -1,0 +1,22 @@
+# Java / IDE
+bin/
+out/
+build/
+target/
+.gradle/
+*.class
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.vscode/
+
+# Secrets / OS
+.env
+.env.*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+desktop.ini
