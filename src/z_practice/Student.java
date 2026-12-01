@@ -1,4 +1,4 @@
-package Practice;
+package z_practice;
 
 public class Student {
     private String name;

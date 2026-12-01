@@ -1,4 +1,4 @@
-package Practice;
+package z_practice;
 
 import javax.swing.*;
 import java.awt.*;

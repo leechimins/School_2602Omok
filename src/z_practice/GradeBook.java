@@ -1,4 +1,4 @@
-package Practice;
+package z_practice;
 
 import java.util.ArrayList;
 import java.util.List;
