@@ -20,7 +20,11 @@ public class Board {
     }
 
     public boolean isInBounds(Location loc) {
-        return (0 <= loc.row && loc.row < SIZE && 0 <= loc.col && loc.col < SIZE);
+        return isInBounds(loc.row, loc.col);
+    }
+
+    private boolean isInBounds(int row, int col) {
+        return (0 <= row && row < SIZE && 0 <= col && col < SIZE);
     }
 
     public boolean canPlace(Location loc) {
@@ -43,7 +47,32 @@ public class Board {
         return emptyCount == 0;
     }
 
-    /* 시그니처 초안
-    public int countLine(방향enum);
-    */
+    public int countLine(Location from, Direction dir, Stone stone) {
+        int result = 1;
+        int r = from.row + dir.down;
+        int c = from.col + dir.right;
+
+        while (isInBounds(r, c)) {
+            if (grid[r][c] != stone) {
+                break;
+            }
+            result++;
+            r += dir.down;
+            c += dir.right;
+        }
+
+        r = from.row - dir.down;
+        c = from.col - dir.right;
+
+        while (isInBounds(r, c)) {
+            if (grid[r][c] != stone) {
+                break;
+            }
+            result++;
+            r -= dir.down;
+            c -= dir.right;
+        }
+
+        return result;
+    }
 }
