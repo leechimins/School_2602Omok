@@ -8,4 +8,16 @@ public enum Stone {
     public boolean isEmpty() {
         return this == EMPTY;
     }
+
+    public Stone other() {
+        switch (this) {
+            case WHITE:
+                return BLACK;
+            case BLACK:
+                return WHITE;
+            default:
+                return EMPTY;
+        }
+    }
 }
+

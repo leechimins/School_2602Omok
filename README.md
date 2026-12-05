@@ -1,13 +1,3 @@
-# AP Term Project
+# 고급프로그래밍 기말 프로젝트
 
-Java Swing desktop application (Advanced Programming term project, Fall 2026).
-
-> Topic: TBD
-
-## Requirements
-
-- JDK 17
-
-## How to run
-
-TBD
+- 오목 GUI 프로그램
