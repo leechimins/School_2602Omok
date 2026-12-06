@@ -5,10 +5,10 @@ import data.Location;
 import data.Stone;
 
 public class Game {
-    private Board board;
-    private Player p1;
-    private Player p2;
-    private Rule rule;
+    private final Board board;
+    private final Player p1;
+    private final Player p2;
+    private final Rule rule;
     private Player current;
     private Location lastLoc;
     private State state;
@@ -23,7 +23,7 @@ public class Game {
         state = State.PLAYING;
     }
 
-    State getState() {
+    public State getState() {
         return state;
     }
 
@@ -39,16 +39,17 @@ public class Game {
         return board.getStone(loc);
     }
 
-    public void play(Location loc) {
+    public void play(Location loc) throws InvalidMoveException {
         if (state != State.PLAYING) {
-            return;
+            throw new InvalidMoveException("이미 끝난 게임입니다.");
         }
+
         if (current.isAI()) {
-            return;
+            throw new InvalidMoveException("AI 차례입니다.");
         }
 
         if (!board.place(loc, current.color)) {
-            return; // InvalidMoveException
+            throw new InvalidMoveException("놓을 수 없는 곳입니다.");
         }
         lastLoc = loc;
 
