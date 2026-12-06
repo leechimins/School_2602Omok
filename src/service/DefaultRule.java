@@ -7,9 +7,10 @@ import data.Stone;
 
 public class DefaultRule implements Rule {
     @Override
-    public boolean isWin(Board board, Location loc, Stone stone) {
+    public boolean isWin(Board board, Location loc) {
+        Stone s = board.getStone(loc);
         for (Direction d : Direction.values()) {
-            if (board.countLine(loc, d, stone) >= 5){
+            if (board.countLine(loc, d, s) >= 5){
                 return true;
             }
         }

@@ -13,7 +13,7 @@ public abstract class Player {
         this.color = color;
     }
 
-    public abstract boolean isHuman();
+    public abstract boolean isAI();
     // AI 전용, 추후 Human과 AI를 Player에 담기 위한 용도
     public abstract Location chooseMove(Board board);
 }
